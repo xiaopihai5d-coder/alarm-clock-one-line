@@ -1,1 +1,42 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Five more minutes</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 20%,#2b2a4a,#0d0d1a);color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:24px}.clock{font-size:88px}h1{font-size:clamp(30px,7vw,58px);max-width:800px;line-height:1.15}.bar{width:min(520px,86vw);height:16px;background:#ffffff2b;border-radius:99px;overflow:hidden;margin:28px auto}.fill{height:100%;width:12%;background:linear-gradient(90deg,#ffb454,#ff5f8f);border-radius:99px;transition:width .5s}button{font-size:20px;padding:14px 28px;border:0;border-radius:99px;background:#ffb454;cursor:pointer;font-weight:700}p{opacity:.75}</style><main><div class="clock">⏰</div><h1>Five more minutes — my dreams are still buffering.</h1><div class="bar"><div class="fill" id="f"></div></div><p id="s">Dream buffering… 12%</p><button id="b">Snooze +5 min</button></main><script>let p=12,n=0;const msgs=['Still buffering…','The plot was just getting good…','One more scene, I promise…','Buffering at 99% forever.'];b.onclick=()=>{p=Math.min(99,p+Math.max(2,Math.round((99-p)/3)));f.style.width=p+'%';s.textContent=msgs[Math.min(n++,3)]+' '+p+'%';if(p>=99)b.textContent='Snooze anyway';};</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five more minutes</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 20%, #2b2a4a, #0d0d1a);
+    color: #fff; font-family: system-ui, sans-serif; text-align: center; padding: 24px; }
+  .clock { font-size: 88px; }
+  h1 { font-size: clamp(30px, 7vw, 58px); max-width: 800px; line-height: 1.15; }
+  .bar { width: min(520px, 86vw); height: 16px; background: #ffffff2b;
+    border-radius: 99px; overflow: hidden; margin: 28px auto; }
+  .fill { height: 100%; width: 12%; background: linear-gradient(90deg, #ffb454, #ff5f8f);
+    border-radius: 99px; transition: width .5s; }
+  button { font-size: 20px; padding: 14px 28px; border: 0; border-radius: 99px;
+    background: #ffb454; cursor: pointer; font-weight: 700; }
+  p { opacity: .75; }
+</style>
+</head>
+<body>
+<main>
+  <div class="clock">⏰</div>
+  <h1>Five more minutes — my dreams are still buffering.</h1>
+  <div class="bar"><div class="fill" id="f"></div></div>
+  <p id="s">Dream buffering… 12%</p>
+  <button id="b">Snooze +5 min 😴</button>
+</main>
+<script>
+  let p = 12, n = 0;
+  const msgs = ['Still buffering…', 'The plot was just getting good…',
+    'One more scene, I promise…', 'Buffering at 99% forever.'];
+  b.onclick = () => {
+    p = Math.min(99, p + Math.max(2, Math.round((99 - p) / 3)));
+    f.style.width = p + '%';
+    s.textContent = msgs[Math.min(n++, 3)] + ' ' + p + '%';
+    if (p >= 99) b.textContent = 'Snooze anyway';
+  };
+</script>
+</body>
+</html>
